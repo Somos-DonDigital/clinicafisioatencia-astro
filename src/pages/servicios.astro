@@ -26,7 +26,7 @@ const ENCUADRE: Record<string, string> = { 'muscle-decompression': 'aspect-[4/3]
     <a href={EMPRESA.opinionesUrl} target="_blank" rel="noopener nofollow" class="t-small mt-[max(8px,.7vw)] inline-block font-bold text-teal underline">{EMPRESA.opiniones}</a>
   </section>
 
-  <div class="flex flex-col gap-[max(24px,2.4vw)] px-[max(8px,.6vw)] md:gap-[max(12px,.84vw)]">
+  <div class="flex flex-col gap-[max(24px,3.75vw)] px-[max(8px,.83vw)]">
     {bloques.map((s, i) => (
       <section id={s.slug} data-bloque={i % 2 === 1 ? 'der' : 'izq'} class="grid scroll-mt-4 gap-[max(8px,.84vw)] md:grid-cols-2" aria-labelledby={`t-${s.slug}`}>
         <div data-bloque-foto class:list={['flex flex-col justify-center gap-[max(8px,.84vw)]', i % 2 === 1 && 'md:order-2']}>

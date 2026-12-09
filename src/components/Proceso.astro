@@ -10,7 +10,7 @@ import { PASOS } from '../data/sitio';
       </div>
       <div><button type="button" class="btn bg-deep" data-cita>Pide tu cita</button></div>
     </div>
-    <ol data-escalonado class="mt-[max(28px,3vw)] grid gap-x-[max(12px,.84vw)] gap-y-[max(28px,3vw)] md:grid-cols-2">
+    <ol data-escalonado class="mt-[max(28px,3vw)] grid gap-x-[max(12px,.84vw)] gap-y-[max(28px,3.6vw)] md:grid-cols-2">
       {PASOS.map((p, i) => (
         <li>
           <p class="font-bold" style="font-size:clamp(16px,1.39vw,28px)">{String(i + 1).padStart(2, '0')}.</p>

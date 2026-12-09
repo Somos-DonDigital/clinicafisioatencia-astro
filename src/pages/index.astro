@@ -46,7 +46,7 @@ const s = (slug: string) => servicio(slug);
   <InfoContacto />
 
   <!-- Servicios -->
-  <section id="servicios" aria-labelledby="servicios-titulo" class="wrap scroll-mt-4 pt-[max(56px,5.6vw)]">
+  <section id="servicios" aria-labelledby="servicios-titulo" class="scroll-mt-4 px-[max(20px,2.8vw)] pt-[max(56px,5.6vw)]">
     <div data-titulo>
     <p class="t-eyebrow">Tratamientos personalizados para recuperar tu bienestar.</p>
     <h2 id="servicios-titulo" class="t-h2 mt-[max(4px,.35vw)]">Conoce nuestros servicios de fisioterapia</h2>
@@ -72,29 +72,29 @@ const s = (slug: string) => servicio(slug);
   </section>
 
   <!-- Espacio -->
-  <section aria-labelledby="espacio-titulo" class="wrap pt-[max(56px,5vw)]">
+  <section aria-labelledby="espacio-titulo" class="px-[max(20px,2.8vw)] pt-[max(56px,5vw)]">
     <Encabezado eyebrow="Un espacio pensado para tu recuperación." titulo="Conoce nuestro espacio" texto="<p>Queremos que te sientas cómodo. Por eso contamos con unas instalaciones modernas,<br class='hidden md:block'> tranquilas y equipadas para ofrecerte la mejor atención durante todo el tratamiento.</p>" />
-    <div data-cortinilla class="mt-[max(16px,1.4vw)] grid gap-[max(8px,.6vw)] md:grid-cols-2">
+    <div data-cortinilla class="mt-[max(16px,1.4vw)] grid gap-[max(8px,.9vw)] md:grid-cols-[666fr_665fr]">
       <Image src={img(ESPACIO[0].img)} alt={ESPACIO[0].alt} widths={[480, 720, 1000]} sizes="(min-width: 768px) 48vw, 100vw" class="size-full min-h-[240px] rounded-[max(10px,.84vw)] object-cover" />
-      <div class="grid grid-cols-2 gap-[max(8px,.6vw)]">
-        {ESPACIO.slice(1).map((e) => <Image src={img(e.img)} alt={e.alt} widths={[320, 480]} sizes="(min-width: 768px) 24vw, 48vw" class="aspect-[326/250] size-full rounded-[max(10px,.84vw)] object-cover" />)}
+      <div class="grid grid-cols-2 gap-[max(8px,.9vw)]">
+        {ESPACIO.slice(1).map((e) => <Image src={img(e.img)} alt={e.alt} widths={[320, 480]} sizes="(min-width: 768px) 24vw, 48vw" class="aspect-[326/260] size-full rounded-[max(10px,.84vw)] object-cover" />)}
       </div>
     </div>
-    <div class="mt-[max(10px,1vw)] border-t border-line/70"></div>
+    <div class="mt-[max(10px,.9vw)] h-[max(32px,3.2vw)] border-t border-line/70"></div>
   </section>
 
   <!-- Zonas -->
-  <section aria-labelledby="zonas-titulo" class="wrap pt-[max(56px,5vw)]">
+  <section aria-labelledby="zonas-titulo" class="px-[max(20px,2.8vw)] pt-[max(56px,5vw)]">
     <Encabezado eyebrow="Tratamientos personalizados para cada paciente." titulo="Tratamos el origen de tu dolor" texto="<p>Tratamos una amplia variedad de lesiones, dolencias y trastornos del aparato<br class='hidden md:block'> locomotor para ayudarte a recuperar tu bienestar y volver a moverte sin dolor.</p>" />
     <div class="mt-[max(20px,2vw)] border-t border-line">
       {ZONAS.map((z, i) => (
         <details class="group border-b border-line" open={i === 0} name="zonas">
-          <summary class="flex cursor-pointer list-none items-center justify-between px-[max(8px,.6vw)] py-[max(8px,.7vw)] text-deep [&::-webkit-details-marker]:hidden">
+          <summary class="flex min-h-[max(44px,3.13vw)] cursor-pointer list-none items-center justify-between px-[max(8px,.6vw)] py-[max(6px,.5vw)] text-deep [&::-webkit-details-marker]:hidden">
             <h3 class="t-h3-light" style="font-size:clamp(17px,1.39vw,28px)">{z.titulo}</h3>
             <Icono nombre="mas" class="size-5 text-line group-open:hidden" /><Icono nombre="menos" class="hidden size-5 text-line group-open:block" />
           </summary>
-          <div class="flex flex-col gap-5 px-[max(8px,.6vw)] pb-[max(14px,1vw)] sm:flex-row sm:gap-[max(10px,.6vw)]">
-            <Image src={img(z.img)} alt={`Tratamiento de fisioterapia: ${z.titulo.toLowerCase()}`} widths={[300, 520]} sizes="(min-width: 640px) 18vw, 100vw" class="aspect-[227/150] w-full rounded-[max(8px,.69vw)] object-cover sm:w-[max(200px,18vw)]" />
+          <div class="flex flex-col gap-5 px-[max(8px,.6vw)] pb-[max(14px,1.4vw)] pt-[max(4px,.5vw)] sm:flex-row sm:gap-[max(10px,.7vw)]">
+            <Image src={img(z.img)} alt={`Tratamiento de fisioterapia: ${z.titulo.toLowerCase()}`} widths={[300, 520]} sizes="(min-width: 640px) 18vw, 100vw" class="aspect-[365/242] w-full rounded-[max(8px,.69vw)] object-cover sm:w-[max(220px,25.35vw)]" />
             <ul class="t-small text-slate sm:columns-2 lg:columns-1">{z.items.map((it) => <li>{it}</li>)}</ul>
           </div>
         </details>
