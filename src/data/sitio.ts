@@ -59,7 +59,7 @@ export const SERVICIOS: Servicio[] = [
     slug: 'osteopatia', nombre: 'Osteopatía', titulo: 'Osteopatía', tarjeta: 'Osteopatía',
     eyebrow: 'Un enfoque global del cuerpo para tratar la causa del problema',
     img: 'osteopatia.webp', alt: 'Osteópata valorando el hombro y la escápula de una paciente',
-    texto: '<p>Disciplina terapéutica y conjunto de conocimientos específicos basados tanto en la anatomía y fisiología del cuerpo humano, como la forma de intervenir los diferentes tejidos en la producción de la enfermedad.</p><p>Consiste en la <strong>aplicación de técnicas manuales de estiramiento, movilización de estructuras musculoesqueléticas, viscerales y craneales con un fin normalizador de las funciones alteradas.</strong></p><p>La Osteopatía funciona, por tanto, respetando y facilitando la autorregulación del organismo en cualquier patología y no tanto en hacerlo dependiente de soluciones puramente externas o pasivas, como es la utilización, a veces excesiva, de medicamentos.</p>',
+    texto: '<p>Disciplina terapeútica y conjunto de conocimientos específicos basados tanto en la anatomía y fisiología del cuerpo humano, como la forma de intervenir los diferentes tejidos en la producción de la enfermedad.</p><p>Consiste en la <strong>aplicación de técnicas manuales de estiramiento, movilización de estructuras musculoesqueléticas, viscerales y craneales con un fin normalizador de las funciones alteradas.</strong></p><p>La Osteopatía funciona, por tanto, respetando y facilitando la autorregulación del organismo en cualquier patología y no tanto en hacerlo dependiente de soluciones puramente externa o pasivas, como es la utilización, a veces excesiva, de medicamentos.</p>',
   },
   {
     slug: 'induccion-miofascial', nombre: 'Inducción Miofascial', titulo: 'Inducción Miofascial', tarjeta: 'Inducción Miofascial',
@@ -71,7 +71,7 @@ export const SERVICIOS: Servicio[] = [
     slug: 'ecografia', nombre: 'Ecografía', titulo: 'Ecografía', tarjeta: 'Ecografía',
     eyebrow: 'Valoración en tiempo real y diagnóstico preciso para un tratamiento seguro y eficaz',
     img: 'ecografia.webp', alt: 'Ecógrafo de alta gama de la clínica',
-    texto: '<p>Herramienta que se ha impuesto en los centros de fisioterapia en los últimos años, sobre todo por la seguridad que aporta al utilizarla en fisioterapia invasiva, evitando dañar cualquier estructura no deseada a la hora de cualquier aplicación.</p><p>Igualmente una gran herramienta donde <strong>podemos valorar el estado de las estructuras del sistema músculo-esquelético, nervioso y vascular; para poder seguir la evolución de nuestros tratamientos.</strong></p><p>Para ello contamos con varios ecógrafos de alta gama que nos garantizan la visión de tejidos a cualquier profundidad aportándonos la garantía de éxito en nuestros tratamientos y valoración.</p>',
+    texto: '<p>Herramienta que se ha impuesto en los centros de fisioterapia en los últimos años, sobre todo por la seguridad que aporta al utilizarla en fisioterapia invasiva, evitando dañar cualquier estructura no deseada a la hora de cualquier aplicación.</p><p>Igualmente una gran herramienta donde <strong>podemos valorar el estado las estructuras del sistema músculo-esquelético, nervioso y vascular; para poder seguir la evolución de nuestros tratamientos.</strong></p><p>Para ello contamos con varios ecógrafos de alta gama que nos garantiza la visión de tejidos a cualquier profundidad aportándonos la garantía de éxito en nuestros tratamientos y valoración.</p>',
   },
   {
     slug: 'electrolisis-percutanea', nombre: 'Electrólisis Percutánea EPI® EPM® EPTE®',
@@ -79,7 +79,7 @@ export const SERVICIOS: Servicio[] = [
     tarjeta: 'Electrólisis Percutánea<br>EPI<sup>®</sup> EPM<sup>®</sup> EPTE<sup>®</sup>',
     eyebrow: 'Regeneración del tendón y del músculo guiada por ecografía',
     img: 'electrolisis-percutanea.webp', alt: 'Equipo de electrólisis percutánea EPI junto al ecógrafo',
-    texto: '<p>Una de las terapias más novedosas y de mayor impacto mundial en los últimos años. Además del orgullo de saber que su creador es español, el Dr. José Manuel Sánchez. <strong>La técnica EPI® ha demostrado una gran eficacia en el tratamiento de las tendinopatías, lesiones musculares y otros tejidos blandos del aparato locomotor.</strong></p><p>Los resultados de su evidencia clínica y científica han sido publicados en revistas científicas de mayor impacto y registrados en PubMed. <strong>Consiste en aplicar corriente galvánica a través de una aguja roma y flexible generando una electrólisis, que estimula una respuesta inflamatoria necesaria para la reparación de aquellos tejidos dañados acompañado de mecanismos analgésicos y vasculares.</strong></p><p>Esta técnica se puede aplicar las veces necesarias dependiendo de la patología y valoración de nuestros especialistas. Como requisito: aplicarla bajo guía ecográfica para garantizar el éxito y evitar dañar estructuras no deseadas.</p>',
+    texto: '<p>Una de las terapias más novedosas y de mayor impacto mundial en los últimos años. Además del orgullo de saber creador de la misma es español, el Dr. José Manuel Sánchez. <strong>La técnica EPI® ha demostrado una gran eficacia en el tratamiento de las tendinopatías, lesiones musculares y otros tejidos blandos del aparato locomotor.</strong></p><p>Los resultados de su evidencia clínica y científica han sido publicados en revistas científicas de mayor impacto y registrados en PubMed. <strong>Consiste en aplicar corriente galvánica a través de una aguja roma y flexible generando una electrólisis, que estimula una respuesta inflamatoria necesaria para la reparación de aquellos tejidos dañados acompañado de mecanismos analgésicos y vasculares.</strong></p><p>Ésta técnica se puede aplicar las veces necesarias dependiendo de la patología y valoración de nuestros especialistas. Como requisito: aplicarla bajo guía ecográfica para garantizar el éxito y evitar dañar estructuras no deseadas.</p>',
     nota: 'La principal característica de esta técnica es que reduce bastante los tiempos de recuperación, y actualmente está teniendo muy buenos resultados en las lesiones deportivas, sobre todo en las lesiones tendinosas y musculares.',
   },
   {
@@ -122,14 +122,14 @@ export const SERVICIOS: Servicio[] = [
     titulo: 'Sistema Super Inductivo (BTL SIS)', tarjeta: 'Sistema Super Inductivo (BTL SIS)',
     eyebrow: 'Campo magnético de alta intensidad para el dolor, la movilidad y la fuerza',
     img: 'sis.webp', alt: 'Equipo BTL Sistema Super Inductivo',
-    texto: '<p>BTL, fabricante de dispositivos médicos con más de 20 años de experiencia, ha desarrollado un dispositivo de innovadora tecnología completamente nuevo que utiliza un campo electromagnético de alta intensidad y un amplio rango de frecuencias para tratar todo el aparato musculoesquelético.</p><p>El S.S.I. proporciona un <strong>alivio inmediato del dolor para diversas patologías indicado tanto a estados agudos como crónicos provocando gran disminución del dolor a consecuencia de las distintas frecuencias y modulaciones de la amplitud.</strong> A través de esta acción el S.S.I. es capaz de actuar en el dolor usando la teoría de dolor opioides endógena, la del dolor de control de puerta y la teoría de dolor de patrón periférico.</p><p>Además del fuerte efecto analgésico, también produce movilización conjunta, consolidación de fracturas, mioestimulación y reducción de la espasticidad.</p>',
+    texto: '<p>BTL, fabricante de dispositivos médicos con más de 20 años de experiencia ha desarrollado un dispositivo de innovadora tecnología completamente nuevo que utiliza un campo electromagnético de alta intensidad y un amplio rango de frecuencias para tratar todo el aparato musculoesquelético.</p><p>El S.S.I. proporciona un <strong>alivio inmediato del dolor para diversas patologías indicado tanto a estados agudos como crónicos provocando gran disminución del dolor a consecuencia de las distintas frecuencias y modulaciones de la amplitud.</strong> A través de esta acción el S.S.I. es capaz de actuar en el dolor usando la teoría de dolor opioides endógena, la del dolor de control de puerta y la teoría de dolor de patrón periférico.</p><p>Además del fuerte efecto analgésico, también produce movilización conjunta, consolidación de fracturas, mioestimulación y reducción de la espasticidad.</p>',
     nota: 'Una de las últimas adquisiciones en nuestro centro y que nos está resultando muy útil.',
   },
   {
     slug: 'diatermia', nombre: 'Diatermia T-Care', titulo: 'Diatermia T-Care', tarjeta: 'Diatermia T-CARE',
     eyebrow: 'Calor profundo para regenerar el tejido y aliviar el dolor',
     img: 'diatermia.webp', alt: 'Equipo de diatermia T-Care',
-    texto: '<p>La termoterapia endógena tiene un efecto dentro de los tejidos biológicos, activando la reparación natural y los procesos antiinflamatorios desde el interior. <strong>La tecarterapia es capaz de reducir significativamente el tiempo de recuperación y rehabilitación, porque estimula la activación de todos los procesos naturales del cuerpo.</strong></p><p>Todo esto gracias a la aplicación de la corriente de radiofrecuencia que provoca una reacción termal en los tejidos que estimula la respuesta al calentamiento natural con efectos inmediatos antiinflamatorios y analgésicos en los músculos, tendones, cartílagos o ligamentos de huesos.</p><p>Combinando el trabajo manual del terapeuta con la tecnología TCare, es posible tratar efectivamente la mayoría de los desórdenes del sistema locomotor.</p>',
+    texto: '<p>La termoterapia endógena tiene un efecto dentro de los tejidos biológicos, activando la reparación natural y los procesos antiinflamatorios desde el interior. <strong>La tecarterapia es capaz de reducir significativamente el tiempo de recuperación y rehabilitación, porque estimula la activación de todos los procesos naturales del cuerpo.</strong></p><p>Todo esto gracias a la aplicación de la corriente de radiofrecuencia que provoca una reacción termal en los tejidos que estimula la respuesta al calentamiento natural con efectos inmediatos antiinflamatorios y analgésicos en los músculos, tendones, cartílagos o ligamentos de huesos.</p><p>Combinando el trabajo manual del terapeuta con la tecnología TCare, es posible tratar efectivamente la mayoría de los desordenes del sistema locomotor.</p>',
     nota: 'El incremento en la hiperemia termal y la vascularización obtenida con el TCare facilita la reducción del dolor y el sudado, el rango de movimiento se recupera más rápido.',
   },
   {
@@ -145,7 +145,7 @@ export const SERVICIOS: Servicio[] = [
     texto: '<p><strong>Técnica de Neuromodulación cerebral NO invasiva e indolora que aplica una corriente galvánica a baja intensidad sobre el cuero cabelludo con el objetivo de estimular áreas específicas del cerebro produciendo una alteración del potencial de membrana de la neurona dependiendo de su polaridad.</strong></p><p>En definitiva favorece la neuroplasticidad cerebral en la zona de aplicación favoreciendo la mejora clínica de múltiples patologías.</p><p><strong>Es una técnica No invasiva, No dolorosa, que reduce el consumo de fármacos, acelera los tiempos de recuperación, es capaz de combinarse con otras técnicas a su vez</strong> y que dispone de más de 6600 artículos científicos publicados que evidencian su eficacia.</p>',
   },
   {
-    slug: 'servicios-medicos', nombre: 'Neurocirugía / Servicios Médicos', titulo: 'Neurocirugía / Servicios Médicos', tarjeta: 'Neurocirugía/ Servicios Médicos',
+    slug: 'servicios-medicos', nombre: 'Neurocirujía / Servicios Médicos', titulo: 'Neurocirujía / Servicios Médicos', tarjeta: 'Neurocirujía/ Servicios Médicos',
     eyebrow: 'Valoración médica especializada coordinada con tu tratamiento de fisioterapia',
     img: 'servicios-medicos.webp', alt: 'Médico de la clínica con fonendoscopio',
     texto: '<p>En este centro contamos con médico para realizar distintas labores de su competencia como la <strong>infiltración ecoguiada de ácido hialurónico, corticoides, PRP, drenajes percutáneos ecoguiados,</strong> etc.</p>',
@@ -154,13 +154,13 @@ export const SERVICIOS: Servicio[] = [
     slug: 'readapt-sport', nombre: 'READAPT SPORT', titulo: 'READAPT SPORT', tarjeta: 'READAPT SPORT',
     eyebrow: 'Readaptación físico-deportiva para volver más fuerte y mejor preparado',
     img: 'espacio-gimnasio.webp', tarjetaImg: 'readapt-tarjeta.webp', alt: 'Zona de entrenamiento de READAPT SPORT',
-    texto: '<p><strong>READAPT SPORT es nuestro servicio de readaptación físico-deportiva, pensado para acompañarte en la puesta a punto, la vuelta al deporte o la mejora de tu condición física.</strong></p><p>Diseñamos entrenamientos personales adaptados a ti, a tus objetivos y a tu momento, para que avances de forma segura y vuelvas a disfrutar del movimiento al máximo.</p><p>Conoce más en Instagram: <a href="https://www.instagram.com/readaptsport/" target="_blank" rel="noopener">@ReadaptSport</a></p>',
+    texto: '<p><strong>READAPT SPORT es nuestro servicio de readaptación físico-deportiva, pensado para acompañarte en la puesta a punto, la vuelta al deporte o la mejora de tu condición física.</strong></p><p>Diseñamos entrenamientos personales adaptados a ti, a tus objetivos y a tu momento, para que avances de forma segura y vuelvas a disfrutar del movimiento al máximo.</p><p>Conoce más en: Instagram: <a href="https://www.instagram.com/readaptsport/" target="_blank" rel="noopener">@ReadaptSport</a> Facebook: <a href="https://www.facebook.com/" target="_blank" rel="noopener">Readapt-Sport</a></p>',
   },
   {
     slug: 'regenera-t', nombre: 'REGENERA-T®', titulo: 'REGENERA-T<sup>®</sup>', tarjeta: 'REGENERA-T<sup>®</sup>',
     eyebrow: 'Salud avanzada y longevidad: siéntete bien hoy, cuídate para mañana',
     img: 'regenera-foto.webp', tarjetaImg: 'regenera-tarjeta.webp', alt: 'Cámaras hiperbáricas de Regenera-T',
-    texto: '<p><strong>Regenera-T<sup>®</sup> es nuestro servicio de salud avanzada enfocado en ayudarte a sentirte mejor, rendir mejor y cuidar tu bienestar a largo plazo.</strong></p><p>Un enfoque integral que combina optimización, biohacking, longevidad y antiedad para potenciar tu salud y ayudarte a sacar el máximo partido a tu cuerpo en cada etapa.</p><p>Conoce más en Instagram: <a href="https://www.instagram.com/regenerat_ceuta/" target="_blank" rel="noopener">@RegeneraT_ceuta</a></p>',
+    texto: '<p><strong>Regenera-T<sup>®</sup> es nuestro servicio de salud avanzada enfocado en ayudarte a sentirte mejor, rendir mejor y cuidar tu bienestar a largo plazo.</strong></p><p>Un enfoque integral que combina optimización, biohacking, longevidad y antiedad para potenciar tu salud y ayudarte a sacar el máximo partido a tu cuerpo en cada etapa.</p><p>Conoce más en: Instagram: <a href="https://www.instagram.com/regenerat_ceuta/" target="_blank" rel="noopener">@RegeneraT_ceuta</a> Facebook: <a href="https://www.facebook.com/" target="_blank" rel="noopener">Regenera-T</a></p>',
   },
 ];
 
@@ -187,8 +187,8 @@ export const ESPACIO = [
 ];
 
 export const ZONAS = [
-  { titulo: 'Cabeza y cuello', img: 'zona-cabeza-cuello.webp', items: ['Bruxismo', 'Cefaleas', 'Cervicalgias', 'Cervicobraquialgias', 'Whiplash/Latigazo cervical', 'Neuralgia de Arnold', 'Neuralgia del trigémino', 'Parálisis facial', 'Tortícolis', 'Síndrome desfiladeros'] },
-  { titulo: 'Hombro, codo y mano', img: 'zona-hombro-codo-mano.webp', items: ['Epicondilopatías', 'Epitrocleopatías', 'Capsulitis retráctil/hombro congelado', 'Tendinopatías manguito rotador', 'Fracturas/edemas óseos', 'Artrosis', 'Luxaciones', 'Esguinces', 'Algoneurodistrofia de Südeck', 'De Quervain', 'Roturas musculares'] },
+  { titulo: 'Cabeza y cuello', img: 'zona-cabeza-cuello.webp', items: ['Bruxismo', 'Cefaleas', 'Cervicalgias', 'Cervicobraquialgias', 'Whyplash/Latigazo cervical', 'Neuralgia de Arnold', 'Neuralgia del trigémino', 'Parálisis facial', 'Tortícolis', 'Síndrome desfiladeros'] },
+  { titulo: 'Hombro, codo y mano', img: 'zona-hombro-codo-mano.webp', items: ['Epicondilopatías', 'Epitrocleopatías', 'Capsulitis retráctil/hombro congelado', 'Tendinopatías manguito rotador', 'Fracturas/edemas óseos', 'Artrosis', 'Luxaciones', 'Esguinces', 'Algoneurodistrofia de Südeck', "D'Quervain", 'Roturas musculares'] },
   { titulo: 'Espalda/ Columna', img: 'zona-espalda.webp', items: ['Cervicalgias', 'Escoliosis', 'Hernias de disco', 'Dorsalgias', 'Lumbalgias', 'Lumbociática', 'Fracturas/edemas óseos'] },
   { titulo: 'Pelvis y cadera', img: 'zona-pelvis-cadera.webp', items: ['Artropatías de cadera', 'Bursitis trocantéreas', 'Pubalgia', 'Fracturas/edemas óseos', 'Roturas musculares'] },
   { titulo: 'Pierna, rodilla y pie', img: 'zona-pierna-rodilla-pie.webp', items: ['Artrosis de rodilla', 'Condropatías', 'Esguinces de rodilla y tobillo', 'Meniscopatías', 'Rotura de ligamentos cruzados', 'Tendinopatías rotulianas', 'Tennis leg', 'Rodilla del corredor', 'Bursitis Anserina', 'Pata de ganso', 'Algoneurodistrofia de Südeck', 'Enfermedad de Sever', 'Fascitis plantar', 'Espolón calcáneo', 'Metatarsalgias', 'Neuroma de Morton', 'Tendinopatías tendón Aquiles', 'Fracturas/edemas óseos', 'Roturas musculares'] },
@@ -203,7 +203,7 @@ export const PASOS = [
 ];
 
 export const VENTAJAS = [
-  { titulo: 'Experiencia<br>clínica', texto: 'Más de dos décadas tratando lesiones y dolencias en Ceuta.', icono: 'estrellas' },
+  { titulo: 'Experiencia<br>clínica', texto: 'Fisioterapeutas, osteópatas, readaptadores y preparadores físicos trabajando juntos.', icono: 'estrellas' },
   { titulo: 'Equipo<br>multidisciplinar', texto: 'Fisioterapeutas, osteópatas, readaptadores y preparadores físicos trabajando juntos.', icono: 'puzzle' },
   { titulo: 'Formación<br>continua', texto: 'Siempre al día para ofrecer tratamientos eficaces y actuales.', icono: 'grafica' },
   { titulo: 'Atención<br>personalizada', texto: 'Cada tratamiento se adapta a la lesión, los objetivos y el ritmo de recuperación de cada paciente.', icono: 'chat' },
@@ -218,7 +218,7 @@ export const EQUIPO = [
   { nombre: 'Javier Espinosa', cargo: 'Preparador Físico', img: 'equipo-javier-espinosa.webp' },
   { nombre: 'Jorge García', cargo: 'Preparador Físico', img: 'equipo-jorge-garcia.webp' },
   { nombre: 'Ignacio Torres', cargo: 'Preparador Físico', img: 'equipo-ignacio-torres.webp' },
-  { nombre: 'Tamara Ortiz', cargo: 'Preparadora Física', img: 'equipo-tamara-ortiz.webp' },
+  { nombre: 'Tamara Ortíz', cargo: 'Preparadora Física', img: 'equipo-tamara-ortiz.webp' },
   { nombre: 'María Conejo', cargo: 'Preparadora Física', img: 'equipo-maria-conejo.webp' },
   { nombre: 'Verónica Rey', cargo: 'Auxiliar', img: 'equipo-veronica-rey.webp' },
   { nombre: 'Isabel Ruiz', cargo: 'Auxiliar', img: 'equipo-isabel-ruiz.webp' },

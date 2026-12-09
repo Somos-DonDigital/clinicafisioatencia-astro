@@ -21,10 +21,10 @@ import Campo from '../components/Campo.astro';
         </div>
         <Campo etiqueta="Sugerencia" nombre="sugerencia" area requerido placeholder="Cuéntanos" />
         <label class="flex items-start gap-2 text-deep"><input type="checkbox" name="privacidad" value="si" required class="mt-1 accent-teal" /> <span>He leído y acepto la <a href="/politica-de-privacidad/" class="underline" target="_blank">Política de privacidad</a>. *</span></label>
-        <div><button type="submit" class="btn btn-teal">Enviar sugerencia</button></div>
+        <div><button type="submit" class="btn btn-teal">Enviar</button></div>
         <p class="hidden rounded-[10px] p-3" role="status" data-form-estado></p>
       </form>
-      <DatosContacto columnas={1} />
+      <DatosContacto columnas={1} pagina="formulario" />
     </div>
   </section>
 </Base>

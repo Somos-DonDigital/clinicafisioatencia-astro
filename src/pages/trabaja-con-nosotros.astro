@@ -22,10 +22,10 @@ import Campo from '../components/Campo.astro';
         <Campo etiqueta="Preséntate" nombre="presentacion" area requerido placeholder="Cuéntanos brevemente por qué quieres trabajar con nosotros y tu experiencia" />
         <Campo etiqueta="Adjuntar CV (PDF, DOC o DOCX, máx. 5 MB)" nombre="cv" tipo="file" requerido accept=".pdf,.doc,.docx,.odt" />
         <label class="flex items-start gap-2 text-deep"><input type="checkbox" name="privacidad" value="si" required class="mt-1 accent-teal" /> <span>He leído y acepto la <a href="/politica-de-privacidad/" class="underline" target="_blank">Política de privacidad</a>. *</span></label>
-        <div><button type="submit" class="btn btn-teal">Enviar candidatura</button></div>
+        <div><button type="submit" class="btn btn-teal">Enviar</button></div>
         <p class="hidden rounded-[10px] p-3" role="status" data-form-estado></p>
       </form>
-      <DatosContacto columnas={1} />
+      <DatosContacto columnas={1} pagina="formulario" />
     </div>
   </section>
 </Base>
