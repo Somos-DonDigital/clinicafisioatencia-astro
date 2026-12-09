@@ -29,7 +29,7 @@ const tituloCol = 'pb-[max(4px,.35vw)] mb-[max(10px,.9vw)] border-b border-mist/
         </ul>
       </div>
       <div class="grid grid-cols-2 gap-6 sm:grid-cols-[1fr_1fr_1.9fr_.9fr] sm:gap-[max(12px,.84vw)]" style="--t:clamp(16px,1.39vw,28px)">
-        <div><p class={tituloCol} style="font-size:var(--t)">Dirección</p><a class="hover:underline" href={EMPRESA.mapa} target="_blank" rel="noopener">{EMPRESA.direccion},<br>({EMPRESA.cp}, {EMPRESA.ciudad})</a></div>
+        <div><p class={tituloCol} style="font-size:var(--t)">Dirección</p><a class="hover:underline" href={EMPRESA.mapa} target="_blank" rel="noopener">{EMPRESA.direccion}<br>({EMPRESA.cp}, {EMPRESA.ciudad})</a></div>
         <div><p class={tituloCol} style="font-size:var(--t)">Teléfono</p><a class="block hover:underline" href={EMPRESA.telefonoHref}>{EMPRESA.telefono}</a><a class="block hover:underline" href={EMPRESA.movilHref}>{EMPRESA.movil}</a></div>
         <div class="min-w-0"><p class={tituloCol} style="font-size:var(--t)">Email</p><a class="break-words hover:underline" href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a></div>
         <div><p class={tituloCol} style="font-size:var(--t)">RRSS</p><a class="block hover:underline" href={EMPRESA.redes.facebook.url} target="_blank" rel="noopener">Facebook</a><a class="block hover:underline" href={EMPRESA.redes.instagram.url} target="_blank" rel="noopener">Instagram</a></div>

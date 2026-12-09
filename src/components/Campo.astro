@@ -1,10 +1,11 @@
 ---
 interface Props { etiqueta: string; nombre: string; tipo?: string; requerido?: boolean; area?: boolean; placeholder?: string; autocomplete?: string; accept?: string }
-const { etiqueta, nombre, tipo = 'text', requerido = false, area = false, placeholder, autocomplete, accept } = Astro.props;
+const { etiqueta, nombre, tipo = 'text', requerido = false, area = false, autocomplete, accept } = Astro.props;
+const placeholder = Astro.props.placeholder ?? (tipo === 'file' ? undefined : etiqueta.replace(' (opcional)', ''));
 const c = 'w-full rounded-[10px] border border-line/60 bg-white px-3 py-2.5 text-ink outline-none focus:border-teal';
 ---
 <label class="flex flex-col gap-1 text-deep">
-  <span>{etiqueta}{requerido && ' *'}</span>
+  <span>{etiqueta}</span>
   {area
     ? <textarea class={c} name={nombre} rows="5" required={requerido} placeholder={placeholder}></textarea>
     : <input class:list={[c, tipo === 'file' && 'file:mr-3 file:rounded-full file:border-0 file:bg-card file:px-3 file:py-1']} name={nombre} type={tipo} required={requerido} placeholder={placeholder} autocomplete={autocomplete} accept={accept} />}
