@@ -2,8 +2,8 @@
 import Icono from './Icono.astro';
 const frase = '<b>Clínica Fisioterapia Rafael Atencia.</b> Basada en el <b>diagnóstico.</b> <b>Centrada</b> en las <b>personas.</b>';
 ---
-<div class="relative flex h-[max(48px,4.65vw)] items-center overflow-hidden bg-teal text-white" aria-label="Clínica Fisioterapia Rafael Atencia. Basada en el diagnóstico. Centrada en las personas." role="img">
-  <div class="marquesina flex w-max shrink-0 items-center whitespace-nowrap" aria-hidden="true" style="font-size:clamp(18px,1.91vw,38px)">
+<div data-cinta class="relative flex h-[max(48px,4.65vw)] items-center overflow-hidden bg-teal text-white" aria-label="Clínica Fisioterapia Rafael Atencia. Basada en el diagnóstico. Centrada en las personas." role="img">
+  <div data-cinta-pista class="marquesina flex w-max shrink-0 items-center whitespace-nowrap" aria-hidden="true" style="font-size:clamp(18px,1.91vw,38px)">
     {[0, 1, 2, 3].map(() => (
       <span class="flex items-center gap-[.6em] pr-[.6em]"><span set:html={frase} /><span class="flex gap-[.08em]">{[1,2,3,4,5].map(() => <Icono nombre="estrella" class="size-[1em]" />)}</span></span>
     ))}

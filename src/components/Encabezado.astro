@@ -3,7 +3,7 @@ interface Props { eyebrow?: string; titulo: string; texto?: string; nivel?: 'h1'
 const { eyebrow, titulo, texto, nivel = 'h2', class: clase = '', color = '' } = Astro.props;
 const Tag = nivel;
 ---
-<div class={clase}>
+<div class={clase} data-titulo>
   {eyebrow && <p class:list={['t-eyebrow', color]}>{eyebrow}</p>}
   <Tag class:list={[nivel === 'h1' ? 't-h1' : 't-h2', 'mt-[max(4px,.35vw)]', color]} set:html={titulo} />
   {texto && <div class:list={['t-body mt-[max(8px,.6vw)] text-ink', color]} set:html={texto} />}

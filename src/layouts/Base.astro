@@ -72,6 +72,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo })
     <meta property="og:image" content={ogUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={ld} />
+    <script is:inline>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-anim");setTimeout(function(){document.documentElement.classList.remove("js-anim")},2500)}</script>
+    <style is:inline>.js-anim [data-hero],.js-anim [data-hero-img]{visibility:hidden}</style>
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">
@@ -82,5 +84,6 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo })
     </main>
     <Pie />
     <FormCita />
+    <script>import '../scripts/animaciones.ts';</script>
   </body>
 </html>

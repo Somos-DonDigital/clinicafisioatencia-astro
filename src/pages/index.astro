@@ -21,15 +21,15 @@ const s = (slug: string) => servicio(slug);
   <section class="wrap grid items-center gap-8 pb-[max(24px,2.6vw)] pt-[max(8px,1.7vw)] lg:grid-cols-[1fr_44.5vw] lg:gap-[max(24px,3.3vw)]">
     <div class="lg:pb-[max(20px,2vw)]">
       <h1>
-        <span class="t-kicker block">Clínica de fisioterapia y osteopatía en Ceuta</span>
-        <span class="t-hero mt-[max(10px,1vw)] block">Clínica de<br>fisioterapia<br>Rafael Atencia</span>
+        <span data-hero class="t-kicker block">Clínica de fisioterapia y osteopatía en Ceuta</span>
+        <span data-hero class="t-hero mt-[max(10px,1vw)] block">Clínica de<br>fisioterapia<br>Rafael Atencia</span>
       </h1>
-      <div class="mt-[max(18px,1.8vw)] flex flex-wrap gap-[max(8px,.6vw)]">
+      <div data-hero class="mt-[max(18px,1.8vw)] flex flex-wrap gap-[max(8px,.6vw)]">
         <button type="button" class="btn btn-teal" data-cita>Pide tu cita</button>
         <a href="#servicios" class="btn btn-teal">Conoce nuestros tratamientos</a>
       </div>
     </div>
-    <Image src={img('fachada.webp')} alt="Fachada de la Clínica de Fisioterapia Rafael Atencia en la calle Millán Astray de Ceuta" widths={[480, 720, 960, 1280]} sizes="(min-width: 1025px) 44.5vw, 100vw" class="aspect-[641/394] w-full rounded-[max(12px,1.11vw)] object-cover" loading="eager" fetchpriority="high" />
+    <div data-hero-img class="overflow-hidden rounded-[max(12px,1.11vw)]"><Image src={img('fachada.webp')} alt="Fachada de la Clínica de Fisioterapia Rafael Atencia en la calle Millán Astray de Ceuta" widths={[480, 720, 960, 1280]} sizes="(min-width: 1025px) 44.5vw, 100vw" class="aspect-[641/394] w-full rounded-[max(12px,1.11vw)] object-cover" loading="eager" fetchpriority="high" /></div>
   </section>
 
   <Marquesina />
@@ -37,7 +37,7 @@ const s = (slug: string) => servicio(slug);
   <!-- Presentación -->
   <section class="wrap py-[max(40px,4.6vw)] text-center">
     <p class="t-lead mx-auto max-w-[44em]">En la <strong>Clínica Rafael Atencia</strong> con un enfoque integral y avanzadas técnicas de fisioterapia, te ayudamos a recuperar tu salud y bienestar de manera eficaz y duradera.<br><u>Tratamos la causa, no solo el síntoma.</u></p>
-    <div class="mt-[max(22px,2.2vw)] flex justify-center gap-[max(2px,.25vw)] text-teal" role="img" aria-label="Valoración de 5 estrellas">
+    <div data-estrellas class="mt-[max(22px,2.2vw)] flex justify-center gap-[max(2px,.25vw)] text-teal" role="img" aria-label="Valoración de 5 estrellas">
       {[1, 2, 3, 4, 5].map(() => <Icono nombre="estrella" class="size-[max(24px,2.22vw)]" />)}
     </div>
     <a href={EMPRESA.opinionesUrl} target="_blank" rel="noopener nofollow" class="t-small mt-[max(8px,.7vw)] inline-block font-bold text-teal underline">{EMPRESA.opiniones}</a>
@@ -47,10 +47,12 @@ const s = (slug: string) => servicio(slug);
 
   <!-- Servicios -->
   <section id="servicios" aria-labelledby="servicios-titulo" class="wrap scroll-mt-4 pt-[max(56px,5.6vw)]">
+    <div data-titulo>
     <p class="t-eyebrow">Tratamientos personalizados para recuperar tu bienestar.</p>
     <h2 id="servicios-titulo" class="t-h2 mt-[max(4px,.35vw)]">Conoce nuestros servicios de fisioterapia</h2>
     <p class="t-body mt-[max(8px,.6vw)]">Cada lesión, cada dolor y cada paciente requieren un enfoque diferente.<br class="hidden md:block"> Estudiamos tu caso para ofrecerte el tratamiento más adecuado y ayudarte a <u>recuperar tu bienestar.</u></p>
-    <ul class="mt-[max(28px,2.8vw)] grid grid-cols-2 gap-x-[max(10px,.84vw)] gap-y-[max(22px,1.94vw)] lg:grid-cols-4">
+    </div>
+    <ul data-escalonado class="mt-[max(28px,2.8vw)] grid grid-cols-2 gap-x-[max(10px,.84vw)] gap-y-[max(22px,1.94vw)] lg:grid-cols-4">
       {tarjetas.map((t) => (
         <li>
           <a href={`/servicios/#${t.slug}`} class="group block">
@@ -72,7 +74,7 @@ const s = (slug: string) => servicio(slug);
   <!-- Espacio -->
   <section aria-labelledby="espacio-titulo" class="wrap pt-[max(56px,5vw)]">
     <Encabezado eyebrow="Un espacio pensado para tu recuperación." titulo="Conoce nuestro espacio" texto="<p>Queremos que te sientas cómodo. Por eso contamos con unas instalaciones modernas,<br class='hidden md:block'> tranquilas y equipadas para ofrecerte la mejor atención durante todo el tratamiento.</p>" />
-    <div class="mt-[max(16px,1.4vw)] grid gap-[max(8px,.6vw)] md:grid-cols-2">
+    <div data-cortinilla class="mt-[max(16px,1.4vw)] grid gap-[max(8px,.6vw)] md:grid-cols-2">
       <Image src={img(ESPACIO[0].img)} alt={ESPACIO[0].alt} widths={[480, 720, 1000]} sizes="(min-width: 768px) 48vw, 100vw" class="size-full min-h-[240px] rounded-[max(10px,.84vw)] object-cover" />
       <div class="grid grid-cols-2 gap-[max(8px,.6vw)]">
         {ESPACIO.slice(1).map((e) => <Image src={img(e.img)} alt={e.alt} widths={[320, 480]} sizes="(min-width: 768px) 24vw, 48vw" class="aspect-[326/250] size-full rounded-[max(10px,.84vw)] object-cover" />)}
@@ -106,8 +108,8 @@ const s = (slug: string) => servicio(slug);
 
   <!-- Prevención -->
   <section aria-labelledby="prevencion-titulo" class="mt-[max(8px,.6vw)] grid gap-[max(8px,.6vw)] md:grid-cols-2">
-    <Image src={img('prevencion.webp')} alt="Fisioterapeuta ayudando a una paciente a hacer ejercicios con mancuerna" widths={[480, 720, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="size-full min-h-[280px] object-cover" />
-    <div class="rounded-[max(12px,.84vw)] bg-mist px-[max(20px,.6vw)] py-[max(32px,3vw)] text-deep md:pl-[max(16px,.6vw)] md:pr-[max(20px,2.85vw)]">
+    <div class="overflow-hidden"><Image data-parallax src={img('prevencion.webp')} alt="Fisioterapeuta ayudando a una paciente a hacer ejercicios con mancuerna" widths={[480, 720, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="size-full min-h-[280px] object-cover" /></div>
+    <div data-panel class="rounded-[max(12px,.84vw)] bg-mist px-[max(20px,.6vw)] py-[max(32px,3vw)] text-deep md:pl-[max(16px,.6vw)] md:pr-[max(20px,2.85vw)]">
       <p class="t-eyebrow text-deep">Prevención y mantenimiento</p>
       <h2 id="prevencion-titulo" class="t-h2 mt-[max(4px,.35vw)] text-deep">No hace falta esperar a que<br class="hidden md:block"> el dolor te limite</h2>
       <div class="t-body mt-[max(14px,1.2vw)] space-y-[1em]">
@@ -121,7 +123,7 @@ const s = (slug: string) => servicio(slug);
 
   <!-- Readapt Sport -->
   <section aria-labelledby="readapt-titulo" class="mt-[max(8px,.6vw)] grid gap-[max(8px,.6vw)] md:grid-cols-2">
-    <div class="wrap py-[max(36px,3.6vw)] md:pr-[max(16px,1vw)]">
+    <div data-panel class="wrap py-[max(36px,3.6vw)] md:pr-[max(16px,1vw)]">
       <p class="t-eyebrow">Readapt Sport</p>
       <h2 id="readapt-titulo" class="t-h2 mt-[max(4px,.35vw)]">Vuelve más fuerte.<br>Vuelve preparado.</h2>
       <div class="t-body prose-ra mt-[max(14px,1.4vw)] [&_strong]:text-ink">
@@ -132,7 +134,7 @@ const s = (slug: string) => servicio(slug);
       <button type="button" class="btn mt-[max(12px,1vw)]" data-cita>Pide tu cita</button>
     </div>
     <div class="relative overflow-hidden rounded-[max(10px,.84vw)]">
-      <Image src={img('espacio-gimnasio.webp')} alt="Zona de entrenamiento de READAPT SPORT con césped y material funcional" widths={[480, 720, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="size-full min-h-[300px] object-cover" />
+      <Image data-parallax src={img('espacio-gimnasio.webp')} alt="Zona de entrenamiento de READAPT SPORT con césped y material funcional" widths={[480, 720, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="size-full min-h-[300px] object-cover" />
       <Image src={img('readapt-logo.webp')} alt="READAPT SPORT Human Performance" widths={[240, 360]} sizes="max(140px, 14vw)" class="absolute right-[max(10px,1vw)] top-[max(10px,1.3vw)] w-[max(140px,14vw)]" />
     </div>
   </section>
@@ -140,10 +142,10 @@ const s = (slug: string) => servicio(slug);
   <!-- Regenera-T -->
   <section aria-labelledby="regenera-titulo" class="mt-[max(8px,.6vw)] grid gap-[max(8px,.6vw)] md:grid-cols-2">
     <div class="relative overflow-hidden">
-      <Image src={img('regenera-foto.webp')} alt="Cámaras hiperbáricas de Regenera-T" widths={[480, 720, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="size-full min-h-[280px] object-cover" />
+      <Image data-parallax src={img('regenera-foto.webp')} alt="Cámaras hiperbáricas de Regenera-T" widths={[480, 720, 1000]} sizes="(min-width: 768px) 50vw, 100vw" class="size-full min-h-[280px] object-cover" />
       <Image src={img('regenera-logo.webp')} alt="Regenera-T" widths={[200, 300]} sizes="max(110px, 9vw)" class="absolute bottom-0 left-0 w-[max(110px,9vw)]" />
     </div>
-    <div class="rounded-[max(12px,.84vw)] bg-fog px-[max(20px,.6vw)] py-[max(32px,3vw)] text-deep md:pl-[max(16px,.6vw)] md:pr-[max(20px,3.5vw)]">
+    <div data-panel class="rounded-[max(12px,.84vw)] bg-fog px-[max(20px,.6vw)] py-[max(32px,3vw)] text-deep md:pl-[max(16px,.6vw)] md:pr-[max(20px,3.5vw)]">
       <p class="t-eyebrow text-deep">Regenera-T</p>
       <h2 id="regenera-titulo" class="t-h2 mt-[max(4px,.35vw)] text-deep">Sentirte bien hoy.<br>Cuidarte para mañana.</h2>
       <div class="t-body mt-[max(14px,1.2vw)] space-y-[1em]">

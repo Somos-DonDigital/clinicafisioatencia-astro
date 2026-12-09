@@ -9,7 +9,7 @@ const items = [
 ];
 ---
 <section aria-label="Datos de contacto" class="px-[max(8px,.84vw)]">
-  <div class="grid gap-6 rounded-[max(12px,1.11vw)] bg-fog px-[max(20px,3.33vw)] py-[max(28px,3.33vw)] sm:grid-cols-2 lg:grid-cols-4 lg:gap-[max(16px,1.67vw)]">
+  <div data-escalonado class="grid gap-6 rounded-[max(12px,1.11vw)] bg-fog px-[max(20px,3.33vw)] py-[max(28px,3.33vw)] sm:grid-cols-2 lg:grid-cols-4 lg:gap-[max(16px,1.67vw)]">
     {items.map((i) => (
       <div class="text-deep">
         <h3 class="t-h3-light flex items-center gap-2 border-b border-deep/40 pb-[max(4px,.35vw)]" style="font-size:clamp(17px,1.39vw,28px)"><Icono nombre={i.icono} class="size-[1.1em]" />{i.titulo}</h3>

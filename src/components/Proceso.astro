@@ -3,14 +3,14 @@ import { PASOS } from '../data/sitio';
 ---
 <section aria-labelledby="proceso-titulo" class="px-[max(8px,.84vw)]">
   <div class="rounded-[max(14px,1.39vw)] bg-mist px-[max(20px,2vw)] pt-[max(40px,4.3vw)] pb-[max(44px,4.8vw)] text-deep">
-    <div class="grid items-start gap-4 md:grid-cols-2 md:gap-[max(12px,.84vw)]">
+    <div data-titulo class="grid items-start gap-4 md:grid-cols-2 md:gap-[max(12px,.84vw)]">
       <div>
         <p class="t-eyebrow text-deep">Proceso Clínica Rafael Atencia</p>
         <h2 id="proceso-titulo" class="t-h2 mt-[max(4px,.35vw)] text-deep">Así trabajamos contigo</h2>
       </div>
       <div><button type="button" class="btn bg-deep" data-cita>Pide tu cita</button></div>
     </div>
-    <ol class="mt-[max(28px,3vw)] grid gap-x-[max(12px,.84vw)] gap-y-[max(28px,3vw)] md:grid-cols-2">
+    <ol data-escalonado class="mt-[max(28px,3vw)] grid gap-x-[max(12px,.84vw)] gap-y-[max(28px,3vw)] md:grid-cols-2">
       {PASOS.map((p, i) => (
         <li>
           <p class="font-bold" style="font-size:clamp(16px,1.39vw,28px)">{String(i + 1).padStart(2, '0')}.</p>
