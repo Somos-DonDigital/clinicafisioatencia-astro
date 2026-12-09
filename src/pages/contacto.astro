@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import DatosContacto from '../components/DatosContacto.astro';
+---
+<Base
+  titulo="Contacto y cita | Clínica de Fisioterapia Rafael Atencia, Ceuta"
+  descripcion="Pide cita en la Clínica Rafael Atencia: C/ Millán Astray, 6, Ceuta. Teléfono 956 51 32 54, WhatsApp 657 08 70 10. De lunes a viernes de 8:00 a 21:00."
+  tipoPagina="ContactPage"
+  miga="Contacto"
+>
+  <section class="wrap pb-[max(32px,3vw)] pt-[max(40px,4.3vw)]">
+    <h1 class="t-h1">Estamos aquí para ayudarte</h1>
+    <p class="t-lead mt-[max(14px,1.4vw)] max-w-[46em]">Si tienes alguna duda, quieres pedir cita o necesitas más información sobre nuestros tratamientos,<br class="hidden md:block"> <strong>estaremos encantados de atenderte.</strong></p>
+    <p class="t-body mt-[max(10px,.9vw)] text-teal">Ponte en contacto con nosotros por teléfono, correo electrónico o visitándonos en nuestra clínica.</p>
+    <button type="button" class="btn mt-[max(16px,1.4vw)]" data-cita>Pide tu cita</button>
+  </section>
+  <section aria-label="Datos de contacto" class="px-[max(20px,9.7vw)] pb-[max(56px,5vw)]">
+    <DatosContacto />
+  </section>
+</Base>

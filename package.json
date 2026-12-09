@@ -1,0 +1,24 @@
+{
+  "name": "clinicafisioatencia-astro",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "imagenes": "node scripts/descargar_imagenes.mjs",
+    "legales": "node scripts/descargar_legales.mjs",
+    "importar": "node scripts/descargar_imagenes.mjs && node scripts/descargar_legales.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "node-html-parser": "^9.0.16"
+  }
+}

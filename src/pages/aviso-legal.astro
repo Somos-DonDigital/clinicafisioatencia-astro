@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import texto from '../content/legal/aviso-legal.html?raw';
+---
+<Base titulo="Aviso legal | Clínica de Fisioterapia Rafael Atencia" descripcion="Aviso legal de la web de la Clínica de Fisioterapia Rafael Atencia (FISIOATENCIA S.L.U.), Ceuta." miga="Aviso legal" noindex>
+  <article class="wrap mx-auto max-w-[1100px] py-[max(40px,4.3vw)]">
+    <h1 class="t-h1">Aviso legal</h1>
+    <div class="legal t-small mt-8 space-y-4 text-ink [&_a]:underline [&_h2]:t-h3 [&_h2]:mt-8 [&_h3]:mt-6 [&_h3]:font-bold [&_li]:ml-5 [&_ol]:list-decimal [&_table]:w-full [&_td]:border [&_td]:border-line/50 [&_td]:p-2 [&_th]:border [&_th]:border-line/50 [&_th]:p-2 [&_ul]:list-disc" set:html={texto} />
+  </article>
+</Base>

@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../lib/img';
+import { NAV, EMPRESA } from '../data/sitio';
+import Icono from './Icono.astro';
+
+const actual = Astro.url.pathname.replace(/^\/[^/]*-astro/, '') || '/';
+const activo = (href: string) => (href === '/' ? actual === '/' : actual.startsWith(href));
+---
+<header class="wrap relative z-40 flex items-center justify-between gap-6 py-[max(14px,1.53vw)]">
+  <a href="/" class="shrink-0" aria-label={`${EMPRESA.nombre} — inicio`}>
+    <Image src={img('logo.webp')} alt={EMPRESA.nombre} widths={[160, 240, 320]} sizes="max(110px, 8.4vw)" class="h-auto w-[max(110px,8.4vw)]" loading="eager" />
+  </a>
+
+  <nav aria-label="Principal" class="hidden flex-1 lg:block">
+    <ul class="grid grid-cols-4 text-center t-small">
+      {NAV.map((n) => (
+        <li><a href={n.href} class:list={['px-2 py-2 text-deep transition-colors hover:text-teal', activo(n.href) && 'underline underline-offset-4']} aria-current={activo(n.href) ? 'page' : undefined}>{n.texto}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="hidden items-center gap-[max(6px,.5vw)] lg:flex">
+    <a href="/trabaja-con-nosotros/" class="btn btn-outline">Trabaja con nosotros</a>
+    <a href="/sugerencias/" class="btn btn-teal">Sugerencias</a>
+  </div>
+
+  <button type="button" class="grid size-11 place-items-center rounded-full text-deep lg:hidden" aria-label="Abrir menú" aria-controls="menu-movil" aria-expanded="false" data-menu-abrir>
+    <Icono nombre="menu" class="size-7" />
+  </button>
+
+  <div id="menu-movil" class="fixed inset-0 z-50 hidden flex-col bg-white px-6 py-5 lg:hidden" data-menu>
+    <div class="flex items-center justify-between">
+      <Image src={img('logo.webp')} alt="" widths={[220]} sizes="110px" class="h-auto w-[110px]" />
+      <button type="button" class="grid size-11 place-items-center text-deep" aria-label="Cerrar menú" data-menu-cerrar><Icono nombre="cerrar" class="size-7" /></button>
+    </div>
+    <ul class="mt-10 flex flex-col gap-5 text-[26px] text-teal">
+      {NAV.map((n) => <li><a href={n.href} aria-current={activo(n.href) ? 'page' : undefined}>{n.texto}</a></li>)}
+    </ul>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="/trabaja-con-nosotros/" class="btn btn-outline">Trabaja con nosotros</a>
+      <a href="/sugerencias/" class="btn btn-teal">Sugerencias</a>
+      <button type="button" class="btn" data-cita>Pide tu cita</button>
+    </div>
+    <div class="mt-auto flex flex-col gap-2 text-deep t-small">
+      <a href={EMPRESA.telefonoHref}>{EMPRESA.telefono}</a>
+      <a href={EMPRESA.whatsapp} target="_blank" rel="noopener">WhatsApp {EMPRESA.movil}</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const abrir = document.querySelector<HTMLButtonElement>('[data-menu-abrir]');
+  const cerrar = document.querySelector<HTMLButtonElement>('[data-menu-cerrar]');
+  const set = (open: boolean) => {
+    if (!menu || !abrir) return;
+    menu.classList.toggle('hidden', !open);
+    menu.classList.toggle('flex', open);
+    abrir.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    (open ? cerrar : abrir)?.focus();
+  };
+  abrir?.addEventListener('click', () => set(true));
+  cerrar?.addEventListener('click', () => set(false));
+  menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a,[data-cita]')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu && !menu.classList.contains('hidden')) set(false); });
+</script>

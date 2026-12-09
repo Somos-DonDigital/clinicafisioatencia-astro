@@ -1,0 +1,61 @@
+# Publica una copia de la web en GitHub Pages (con noindex) cada vez que se sube a main.
+# La versión de producción para el hosting de la clínica se compila con «npm run build» sin base.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Primera vez: trae las fotos y los textos legales de la web en WordPress y los guarda en el repo
+      - name: Importar fotos y textos legales
+        run: npm run importar
+      - name: Guardar lo importado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add src/assets/img src/content/legal
+          git diff --cached --quiet || (git commit -m "Importar fotos y textos legales de WordPress" && git push)
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: imagenes-${{ hashFiles('src/assets/**') }}
+          restore-keys: imagenes-
+      - name: Compilar para /clinicafisioatencia-astro/
+        run: npx astro build --site https://somos-dondigital.github.io --base /clinicafisioatencia-astro/
+      - name: Ajustar rutas, noindex y .nojekyll
+        run: node scripts/base_pages.mjs
+        env:
+          BASE_PATH: /clinicafisioatencia-astro/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

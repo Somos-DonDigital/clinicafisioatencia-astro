@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Testimonios from '../components/Testimonios.astro';
+import Icono from '../components/Icono.astro';
+import { img } from '../lib/img';
+import { VENTAJAS, EQUIPO } from '../data/sitio';
+---
+<Base
+  titulo="Quiénes somos | Clínica de Fisioterapia Rafael Atencia, Ceuta"
+  descripcion="Desde 2004 en el centro de Ceuta. Conoce nuestra historia, nuestra forma de trabajar y al equipo de fisioterapeutas, osteópatas y preparadores físicos."
+  imagen="fachada.webp"
+  tipoPagina="AboutPage"
+  miga="Quiénes somos"
+>
+  <h1 class="t-h1 wrap pb-[max(40px,4.3vw)] pt-[max(40px,4vw)] text-center">No tratamos solo lesiones.<br>Tratamos personas.</h1>
+
+  <section aria-labelledby="historia" class="wrap grid gap-6 md:grid-cols-2 md:gap-[max(12px,.84vw)]">
+    <div class="flex flex-col md:pr-[max(12px,1vw)]">
+      <p class="t-eyebrow md:mt-[max(20px,2vw)]">Más de dos décadas ayudando a las personas a recuperar su bienestar</p>
+      <h2 id="historia" class="t-h2 mt-[max(4px,.35vw)]">Conoce nuestra historia</h2>
+      <div class="prose-ra t-body mt-[max(12px,1vw)] [&_strong]:text-ink">
+        <p>Todo empezó en 2004 con una pequeña clínica en el corazón de Ceuta y una forma muy clara de entender la fisioterapia: escuchar, <strong>valorar y tratar a cada paciente de manera completamente personalizada.</strong></p>
+        <p>Con los años, esa forma de trabajar nos ha permitido crecer, incorporar nuevas especialidades y formar un equipo multidisciplinar capaz de abordar cada lesión desde una perspectiva global.</p>
+        <p>Hoy seguimos manteniendo la misma esencia que el primer día: combinar experiencia, formación continua y un trato cercano para ayudarte a recuperar tu calidad de vida de la forma más eficaz posible.</p>
+      </div>
+      <div class="mt-auto pt-6"><a href="/contacto/" class="btn">Contáctanos</a></div>
+    </div>
+    <Image src={img('fachada.webp')} alt="Fachada de la Clínica de Fisioterapia Rafael Atencia en Ceuta" widths={[480, 720, 1000]} sizes="(min-width: 768px) 49vw, 100vw" class="aspect-[707/437] w-full rounded-[max(12px,1.11vw)] object-cover" />
+  </section>
+
+  <section aria-label="Por qué elegirnos" class="wrap mt-[max(40px,4.3vw)] grid grid-cols-1 gap-[max(8px,.6vw)] sm:grid-cols-2 lg:grid-cols-4">
+    {VENTAJAS.map((v) => (
+      <div class="rounded-[max(12px,1.11vw)] bg-mist px-[max(16px,1.4vw)] py-[max(20px,1.8vw)] text-center">
+        <Icono nombre={v.icono} class="mx-auto h-[max(34px,3.2vw)] w-[max(56px,5.2vw)] text-deep" />
+        <h3 class="mt-[max(10px,1vw)] font-bold text-teal" style="font-size:clamp(20px,1.94vw,38px);line-height:1" set:html={v.titulo} />
+        <p class="t-small mt-[max(10px,1vw)] font-bold text-teal">{v.texto}</p>
+      </div>
+    ))}
+  </section>
+
+  <section aria-labelledby="filosofia" class="wrap mt-[max(40px,4.3vw)]">
+    <div class="grid gap-6 rounded-[max(12px,1.11vw)] bg-fog p-[max(8px,.6vw)] md:grid-cols-2">
+      <div class="flex flex-col px-[max(12px,.84vw)] py-[max(16px,1.4vw)]">
+        <p class="t-eyebrow md:mt-auto">La forma en la que entendemos la fisioterapia</p>
+        <h2 id="filosofia" class="t-h2 mt-[max(4px,.35vw)]">Nuestra filosofía</h2>
+        <div class="prose-ra t-body mt-[max(12px,1vw)]">
+          <p>Cada paciente llega con una historia diferente, unos objetivos distintos y unas necesidades únicas. Por eso creemos que ningún tratamiento debería ser igual que otro.</p>
+          <p>Antes de comenzar, realizamos una valoración completa para entender el origen del problema y diseñar un plan adaptado a cada caso. Nuestro objetivo no es aliviar el dolor de forma puntual, sino ayudarte a recuperar la funcionalidad, prevenir futuras recaídas y volver a disfrutar de tu día a día con total confianza.</p>
+        </div>
+        <div class="mt-6 md:mt-auto md:pt-10"><a href="/contacto/" class="btn">Contáctanos</a></div>
+      </div>
+      <Image src={img('filosofia.webp')} alt="Fisioterapeuta tratando el cuello de una paciente tumbada en la camilla" widths={[480, 720, 1000]} sizes="(min-width: 768px) 48vw, 100vw" class="aspect-[665/430] w-full rounded-[max(10px,.84vw)] object-cover" />
+    </div>
+  </section>
+
+  <section aria-labelledby="equipo" class="wrap mt-[max(56px,5.6vw)]">
+    <div class="text-center">
+      <p class="t-eyebrow">Las personas que hay detrás de cada recuperación</p>
+      <h2 id="equipo" class="t-h2 mt-[max(4px,.35vw)]">Un equipo comprometido con tu bienestar</h2>
+      <div class="t-body mx-auto mt-[max(10px,.9vw)] max-w-[56em] space-y-[.8em]">
+        <p>Creemos que los mejores resultados se consiguen cuando diferentes profesionales trabajan con un mismo objetivo: <strong>ayudarte a recuperarte.</strong></p>
+        <p>Nuestro equipo combina experiencia clínica, especialización y formación continua para ofrecer una atención cercana, honesta y totalmente personalizada. Cada uno aporta su conocimiento para que recibas el tratamiento que realmente necesitas en cada momento.</p>
+      </div>
+    </div>
+    <ul class="mt-[max(28px,2.8vw)] grid grid-cols-2 gap-x-[max(8px,.6vw)] gap-y-[max(18px,1.6vw)] lg:grid-cols-4">
+      {EQUIPO.map((p) => (
+        <li>
+          <Image src={img(p.img)} alt={`${p.nombre}, ${p.cargo.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`} widths={[320, 480, 662]} sizes="(min-width: 1025px) 23vw, 48vw" class="aspect-[662/490] w-full rounded-[max(10px,.84vw)] object-cover" />
+          <h3 class="t-h3 mt-[max(6px,.6vw)] text-deep">{p.nombre}</h3>
+          <p class="t-small text-teal [&_strong]:font-bold" set:html={p.cargo} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="pt-[max(40px,4vw)]"><Testimonios /></div>
+</Base>

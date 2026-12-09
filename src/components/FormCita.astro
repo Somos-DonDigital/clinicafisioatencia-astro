@@ -1,0 +1,55 @@
+---
+// Ventana «Pide tu cita». Se abre desde cualquier elemento con [data-cita]. Envía a /api/contacto.php (tipo=cita).
+import { SERVICIOS, EMPRESA } from '../data/sitio';
+import Icono from './Icono.astro';
+const campo = 'w-full rounded-[10px] border border-line/60 bg-white px-3 py-2.5 text-ink outline-none focus:border-teal';
+---
+<dialog id="cita" class="m-auto w-[min(560px,calc(100vw-24px))] rounded-[max(14px,1.39vw)] bg-white p-0 text-ink backdrop:bg-ink/60" aria-labelledby="cita-titulo">
+  <form class="flex flex-col gap-3 p-6 sm:p-8 t-small" data-form="cita" method="post" action="/api/contacto.php" novalidate>
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="t-eyebrow">Te llamamos para darte cita</p>
+        <h2 id="cita-titulo" class="t-h2 mt-1">Pide tu cita</h2>
+      </div>
+      <button type="button" class="grid size-10 shrink-0 place-items-center rounded-full text-deep hover:bg-card" aria-label="Cerrar" data-cita-cerrar><Icono nombre="cerrar" class="size-6" /></button>
+    </div>
+    <input type="hidden" name="tipo" value="cita" />
+    <input type="text" name="web" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+    <label class="flex flex-col gap-1">Nombre y apellidos *<input class={campo} name="nombre" autocomplete="name" required /></label>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <label class="flex flex-col gap-1">Teléfono *<input class={campo} name="telefono" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+      <label class="flex flex-col gap-1">Correo electrónico<input class={campo} name="email" type="email" autocomplete="email" /></label>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <label class="flex flex-col gap-1">Tratamiento
+        <select class={campo} name="servicio">
+          <option value="">No lo sé / valoración</option>
+          {SERVICIOS.map((s) => <option>{s.nombre}</option>)}
+        </select>
+      </label>
+      <label class="flex flex-col gap-1">¿Cuándo te viene mejor?
+        <select class={campo} name="preferencia"><option>Indiferente</option><option>Mañana</option><option>Tarde</option></select>
+      </label>
+    </div>
+    <label class="flex flex-col gap-1">Cuéntanos qué te ocurre<textarea class={campo} name="mensaje" rows="3"></textarea></label>
+    <label class="flex items-start gap-2"><input type="checkbox" name="privacidad" value="si" required class="mt-1 accent-teal" /> <span>He leído y acepto la <a href="/politica-de-privacidad/" class="underline" target="_blank">Política de privacidad</a>. *</span></label>
+    <div class="mt-1 flex flex-wrap items-center gap-3">
+      <button type="submit" class="btn btn-teal">Solicitar cita</button>
+      <span>o llámanos al <a class="underline" href={EMPRESA.telefonoHref}>{EMPRESA.telefono}</a></span>
+    </div>
+    <p class="hidden rounded-[10px] p-3" role="status" data-form-estado></p>
+  </form>
+</dialog>
+
+<script>
+  import { activarFormulario } from '../scripts/formularios';
+  const dlg = document.getElementById('cita') as HTMLDialogElement | null;
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-cita]')) { e.preventDefault(); dlg?.showModal(); dlg?.querySelector<HTMLInputElement>('input[name=nombre]')?.focus(); }
+    if (t.closest('[data-cita-cerrar]') || t === dlg) dlg?.close();
+  });
+  if (location.hash === '#cita') dlg?.showModal();
+  const f = dlg?.querySelector<HTMLFormElement>('form');
+  if (f) activarFormulario(f);
+</script>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import DatosContacto from '../components/DatosContacto.astro';
+import Campo from '../components/Campo.astro';
+---
+<Base titulo="Trabaja con nosotros | Clínica de Fisioterapia Rafael Atencia" descripcion="¿Eres fisioterapeuta o preparador físico? Envíanos tu currículum y cuéntanos por qué quieres formar parte del equipo de la Clínica Rafael Atencia en Ceuta." miga="Trabaja con nosotros">
+  <section class="wrap pb-[max(32px,3vw)] pt-[max(40px,4.3vw)]">
+    <h1 class="t-h1">Trabaja con nosotros</h1>
+    <p class="t-lead mt-[max(14px,1.4vw)] max-w-[46em]">Si eres fisioterapeuta, preparador físico o quieres formar parte de nuestro equipo,<br class="hidden md:block"> <strong>cuéntanos quién eres y envíanos tu currículum.</strong></p>
+    <p class="t-body mt-[max(10px,.9vw)] text-teal">Rellena el formulario y nos pondremos en contacto contigo.</p>
+  </section>
+  <section class="px-[max(20px,9.7vw)] pb-[max(56px,5vw)]">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-[max(24px,3.3vw)]">
+      <form class="t-small flex flex-col gap-3" data-form method="post" action="/api/contacto.php" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="tipo" value="trabajo" />
+        <input type="text" name="web" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <Campo etiqueta="Nombre y apellidos" nombre="nombre" requerido autocomplete="name" />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <Campo etiqueta="Correo electrónico" nombre="email" tipo="email" requerido autocomplete="email" />
+          <Campo etiqueta="Teléfono" nombre="telefono" tipo="tel" requerido autocomplete="tel" />
+        </div>
+        <Campo etiqueta="Preséntate" nombre="presentacion" area requerido placeholder="Cuéntanos brevemente por qué quieres trabajar con nosotros y tu experiencia" />
+        <Campo etiqueta="Adjuntar CV (PDF, DOC o DOCX, máx. 5 MB)" nombre="cv" tipo="file" requerido accept=".pdf,.doc,.docx,.odt" />
+        <label class="flex items-start gap-2 text-deep"><input type="checkbox" name="privacidad" value="si" required class="mt-1 accent-teal" /> <span>He leído y acepto la <a href="/politica-de-privacidad/" class="underline" target="_blank">Política de privacidad</a>. *</span></label>
+        <div><button type="submit" class="btn btn-teal">Enviar candidatura</button></div>
+        <p class="hidden rounded-[10px] p-3" role="status" data-form-estado></p>
+      </form>
+      <DatosContacto columnas={1} />
+    </div>
+  </section>
+</Base>
+<script>
+  import { activarFormulario } from '../scripts/formularios';
+  document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach(activarFormulario);
+</script>

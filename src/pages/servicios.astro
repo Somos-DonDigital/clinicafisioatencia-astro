@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Proceso from '../components/Proceso.astro';
+import Testimonios from '../components/Testimonios.astro';
+import Icono from '../components/Icono.astro';
+import { img } from '../lib/img';
+import { EMPRESA, ORDEN_SERVICIOS, servicio } from '../data/sitio';
+
+const bloques = ORDEN_SERVICIOS.map(servicio);
+// Fotos verticales: se muestran en una caja 4:3 centrada en el equipo (la foto la eligió el cliente)
+const ENCUADRE: Record<string, string> = { 'muscle-decompression': 'aspect-[4/3] object-cover object-[50%_42%]' };
+---
+<Base
+  titulo="Servicios de fisioterapia en Ceuta | Clínica Rafael Atencia"
+  descripcion="Terapia manual, osteopatía, electrólisis percutánea EPI, punción seca, ondas de choque, láser, MD3, Winback, TDCS y readaptación deportiva en Ceuta."
+  imagen="terapia-manual.webp"
+  miga="Servicios"
+>
+  <section class="wrap pb-[max(56px,6.6vw)] pt-[max(40px,5.3vw)] text-center">
+    <h1 class="t-h1">Conoce nuestros servicios <span class="sr-only">de fisioterapia en Ceuta</span></h1>
+    <p class="t-lead mx-auto mt-[max(20px,2.4vw)] max-w-[44em]">En la <strong>Clínica Rafael Atencia</strong> con un enfoque integral y avanzadas técnicas de fisioterapia, te ayudamos a recuperar tu salud y bienestar de manera eficaz y duradera.<br><u>Tratamos la causa, no solo el síntoma.</u></p>
+    <div class="mt-[max(22px,2.2vw)] flex justify-center gap-[max(2px,.25vw)] text-teal" role="img" aria-label="Valoración de 5 estrellas">
+      {[1, 2, 3, 4, 5].map(() => <Icono nombre="estrella" class="size-[max(24px,2.22vw)]" />)}
+    </div>
+    <a href={EMPRESA.opinionesUrl} target="_blank" rel="noopener nofollow" class="t-small mt-[max(8px,.7vw)] inline-block font-bold text-teal underline">{EMPRESA.opiniones}</a>
+  </section>
+
+  <div class="flex flex-col gap-[max(24px,2.4vw)] px-[max(8px,.6vw)] md:gap-[max(12px,.84vw)]">
+    {bloques.map((s, i) => (
+      <section id={s.slug} class="grid scroll-mt-4 gap-[max(8px,.84vw)] md:grid-cols-2" aria-labelledby={`t-${s.slug}`}>
+        <div class:list={['flex flex-col justify-center gap-[max(8px,.84vw)]', i % 2 === 1 && 'md:order-2']}>
+          <Image src={img(s.img)} alt={s.alt} widths={[480, 720, 1000, 1400]} sizes="(min-width: 768px) 49vw, 100vw" class:list={['w-full rounded-[max(12px,1.39vw)]', ENCUADRE[s.slug] ?? 'h-auto']} />
+          {s.nota && <p class="rounded-[max(12px,1.39vw)] bg-mist px-[max(14px,1.4vw)] py-[max(12px,1.1vw)] t-body font-bold text-teal">{s.nota}</p>}
+        </div>
+        <div class="flex flex-col rounded-[max(12px,1.39vw)] bg-card px-[max(20px,1.95vw)] pb-[max(24px,2.2vw)] pt-[max(20px,1.8vw)] md:pr-[max(20px,3.33vw)]">
+          <p class="t-eyebrow">{s.eyebrow}</p>
+          <h2 id={`t-${s.slug}`} class="t-h2 mt-[max(4px,.35vw)] border-b border-line pb-[max(6px,.42vw)]" set:html={s.titulo} />
+          <div class="prose-ra t-body mt-[max(14px,1.2vw)] px-[max(0px,.7vw)] text-ink" set:html={s.texto} />
+          <div class="mt-auto pt-[max(20px,2.2vw)]"><button type="button" class="btn" data-cita data-servicio={s.nombre}>Pide tu cita</button></div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <div class="pt-[max(40px,3.6vw)]"><Proceso /></div>
+  <Testimonios />
+</Base>
+
+<script>
+  // Al pedir cita desde un servicio, se preselecciona en el formulario
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-servicio]');
+    const sel = document.querySelector<HTMLSelectElement>('#cita select[name=servicio]');
+    if (b && sel) sel.value = b.dataset.servicio || '';
+  });
+</script>

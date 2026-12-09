@@ -1,0 +1,25 @@
+---
+// Bloque «Información de contacto» de contacto, trabaja con nosotros y sugerencias
+import { EMPRESA } from '../data/sitio';
+import Icono from './Icono.astro';
+interface Props { columnas?: 1 | 2 }
+const { columnas = 2 } = Astro.props;
+const h3 = 'flex items-center gap-2 border-b border-line pb-[max(4px,.35vw)] text-deep';
+const t = 'font-size:clamp(16px,1.25vw,26px)';
+const redes = [
+  ['Whatsapp', EMPRESA.whatsapp, EMPRESA.movil],
+  ['Instagram', EMPRESA.redes.instagram.url, EMPRESA.redes.instagram.usuario],
+  ['Facebook', EMPRESA.redes.facebook.url, EMPRESA.redes.facebook.usuario],
+];
+---
+<div class:list={['grid gap-x-[max(16px,1.7vw)] gap-y-[max(18px,1.8vw)] t-small text-deep', columnas === 2 && 'md:grid-cols-2']}>
+  <h2 class="border-b border-line pb-[max(4px,.35vw)] text-mist" style="font-size:clamp(22px,2.08vw,42px);line-height:1.1">Información de contacto</h2>
+  {columnas === 2 && <h2 class="hidden border-b border-line pb-[max(4px,.35vw)] text-mist md:block" style="font-size:clamp(22px,2.08vw,42px);line-height:1.1">Atención al Público</h2>}
+  <div><h3 class={h3} style={t}><Icono nombre="correo" class="size-[1.15em]" />Escríbenos</h3><a class="mt-2 block hover:underline" href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a></div>
+  <div><h3 class={h3} style={t}><Icono nombre="mapa" class="size-[1.15em]" />Visítanos</h3><a class="mt-2 block hover:underline" href={EMPRESA.mapa} target="_blank" rel="noopener">{EMPRESA.direccionCompleta}</a></div>
+  <div><h3 class={h3} style={t}><Icono nombre="telefono" class="size-[1.15em]" />Llámanos</h3><p class="mt-2"><a class="hover:underline" href={EMPRESA.telefonoHref}>{EMPRESA.telefono}</a> · <a class="hover:underline" href={EMPRESA.movilHref}>{EMPRESA.movil}</a></p></div>
+  <div><h3 class={h3} style={t}><Icono nombre="calendario" class="size-[1.15em]" />Disponibles para ti</h3><p class="mt-2">{EMPRESA.horario}</p></div>
+  <div><h3 class={h3} style={t}><Icono nombre="whatsapp" class="size-[1.15em]" />Redes Sociales</h3>
+    <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-[max(16px,2.4vw)]">{redes.map(([n, u, v]) => <><dt>{n}</dt><dd><a class="hover:underline" href={u} target="_blank" rel="noopener">{v}</a></dd></>)}</dl>
+  </div>
+</div>

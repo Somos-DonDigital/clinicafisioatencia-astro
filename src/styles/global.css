@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Diseño a 1440 px. Medidas con max(mínimo, Xvw) y tipografía con clamp(mínimo, Xvw, máximo). */
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+
+  --color-teal: #4f8080;
+  --color-deep: #365d60;
+  --color-ink: #1f3538;
+  --color-mist: #90b0b1;
+  --color-fog: #c9d2d2;
+  --color-card: #e4e8e8;
+  --color-smoke: #f3f3f3;
+  --color-slate: #6b8086;
+  --color-line: #7c989e;
+
+  --breakpoint-lg: 64.0625rem; /* 1025 px */
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-ink antialiased; font-size: clamp(15px, 1.25vw, 24px); line-height: 1.25; }
+  :where(a) { color: inherit; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; }
+  sup { font-size: .5em; line-height: 0; vertical-align: baseline; position: relative; top: -.85em; margin-left: .05em; }
+  .prose-ra p + p, .prose-ra p + ul, .prose-ra ul + p { margin-top: 1em; }
+  .prose-ra strong { color: var(--color-teal); font-weight: 700; }
+  .prose-ra a { text-decoration: underline; text-underline-offset: 2px; }
+  .prose-ra ul { list-style: disc; padding-left: 1.4em; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+}
+
+@layer components {
+  /* Contenedor con los márgenes laterales del diseño (48 px a 1440) */
+  .wrap { padding-inline: max(20px, 3.33vw); }
+
+  /* Tipografía */
+  .t-hero { font-size: clamp(38px, 4.51vw, 92px); line-height: .85; letter-spacing: -.01em; text-transform: uppercase; font-weight: 400; color: var(--color-teal); }
+  .t-h1 { font-size: clamp(34px, 4.17vw, 84px); line-height: 1; letter-spacing: -.01em; font-weight: 700; color: var(--color-teal); }
+  .t-h2 { font-size: clamp(26px, 2.43vw, 50px); line-height: 1; letter-spacing: -.01em; font-weight: 700; color: var(--color-teal); }
+  .t-h3 { font-size: clamp(16px, 1.39vw, 28px); line-height: 1.05; font-weight: 700; color: var(--color-teal); }
+  .t-h3-light { font-size: clamp(17px, 1.74vw, 34px); line-height: 1.05; font-weight: 400; color: var(--color-deep); }
+  .t-lead { font-size: clamp(18px, 1.74vw, 34px); line-height: 1.05; color: var(--color-teal); }
+  .t-body { font-size: clamp(15px, 1.25vw, 24px); line-height: 1.1; }
+  .t-small { font-size: clamp(13px, 1.04vw, 20px); line-height: 1.2; }
+  .t-eyebrow { font-size: clamp(12px, .97vw, 19px); line-height: 1.2; color: var(--color-teal); text-decoration: underline; text-underline-offset: 2px; }
+  .t-kicker { font-size: clamp(11px, .83vw, 16px); line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; color: var(--color-teal); }
+
+  /* Botón píldora */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4em; border-radius: 999px; font-size: clamp(12px, .9vw, 18px); line-height: 1.1; letter-spacing: .04em; padding: max(7px, .46vw) max(16px, 1.24vw); background: var(--color-slate); color: #fff; cursor: pointer; transition: background-color .2s, color .2s; text-decoration: none; white-space: nowrap; }
+  .btn:hover { background: var(--color-deep); }
+  .btn-teal { background: var(--color-teal); letter-spacing: 0; }
+  .btn-teal:hover { background: var(--color-deep); }
+  .btn-light { background: var(--color-mist); color: #fff; }
+  .btn-outline { background: transparent; color: var(--color-teal); border: 1px solid var(--color-teal); letter-spacing: 0; }
+  .btn-outline:hover { background: var(--color-teal); color: #fff; }
+
+  /* Tarjetas */
+  .card-ra { border-radius: max(12px, 1.39vw); }
+  .rule { border-bottom: 1px solid var(--color-line); }
+}

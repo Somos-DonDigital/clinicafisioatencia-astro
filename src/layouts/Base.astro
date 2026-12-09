@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import { img } from '../lib/img';
+import { EMPRESA, SERVICIOS } from '../data/sitio';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import FormCita from '../components/FormCita.astro';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen?: string; // nombre en src/assets/img para Open Graph
+  tipoPagina?: 'WebPage' | 'AboutPage' | 'ContactPage';
+  miga?: string; // nombre de la página para las migas de pan (no se usa en inicio)
+  noindex?: boolean;
+}
+const { titulo, descripcion, imagen = 'og.jpg', tipoPagina = 'WebPage', miga, noindex = false } = Astro.props;
+const canonica = new URL(Astro.url.pathname, EMPRESA.url).href;
+const og = await getImage({ src: img(imagen), width: 1200, format: 'jpg' });
+const ogUrl = new URL(og.src, EMPRESA.url).href;
+const logo = await getImage({ src: img('logo.webp'), width: 600, format: 'png' });
+const favicon = await getImage({ src: img('favicon.webp'), width: 64, format: 'png' });
+const apple = await getImage({ src: img('favicon.webp'), width: 180, format: 'png' });
+const base = import.meta.env.BASE_URL;
+
+const negocio = {
+  '@type': ['MedicalClinic', 'Physiotherapy'],
+  '@id': `${EMPRESA.url}/#clinica`,
+  name: EMPRESA.nombre,
+  alternateName: ['Clínica Rafael Atencia', 'Fisioatencia'],
+  url: `${EMPRESA.url}/`,
+  logo: new URL(logo.src, EMPRESA.url).href,
+  image: ogUrl,
+  telephone: '+34956513254',
+  email: EMPRESA.email,
+  foundingDate: EMPRESA.fundacion,
+  address: { '@type': 'PostalAddress', streetAddress: EMPRESA.direccion, postalCode: EMPRESA.cp, addressLocality: EMPRESA.ciudad, addressRegion: 'Ceuta', addressCountry: 'ES' },
+  areaServed: { '@type': 'City', name: 'Ceuta' },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: EMPRESA.horarioSchema.dias, opens: EMPRESA.horarioSchema.abre, closes: EMPRESA.horarioSchema.cierra }],
+  sameAs: [EMPRESA.redes.instagram.url, EMPRESA.redes.facebook.url],
+  medicalSpecialty: 'Physiotherapy',
+  availableService: SERVICIOS.map((s) => ({ '@type': 'MedicalTherapy', name: s.nombre, url: `${EMPRESA.url}/servicios/#${s.slug}` })),
+};
+const grafo: any[] = [
+  negocio,
+  { '@type': 'WebSite', '@id': `${EMPRESA.url}/#web`, url: `${EMPRESA.url}/`, name: EMPRESA.nombre, inLanguage: 'es', publisher: { '@id': negocio['@id'] } },
+  { '@type': tipoPagina, '@id': `${canonica}#pagina`, url: canonica, name: titulo, description: descripcion, inLanguage: 'es', isPartOf: { '@id': `${EMPRESA.url}/#web` }, about: { '@id': negocio['@id'] } },
+];
+if (miga) grafo.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: `${EMPRESA.url}/` }, { '@type': 'ListItem', position: 2, name: miga, item: canonica }] });
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo });
+---
+<!doctype html>
+<html lang="es" data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <meta name="theme-color" content="#365d60" />
+    <link rel="icon" href={favicon.src} type="image/png" />
+    <link rel="apple-touch-icon" href={apple.src} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={EMPRESA.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={ld} />
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:p-3">Saltar al contenido</a>
+    <Cabecera />
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    <Pie />
+    <FormCita />
+  </body>
+</html>

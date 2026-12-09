@@ -1,0 +1,44 @@
+---
+import { EMPRESA, NAV, PIE_SERVICIOS } from '../data/sitio';
+import logoDD from '../assets/img/logo-dondigital.svg?raw';
+const anio = new Date().getFullYear();
+const col3 = [PIE_SERVICIOS.slice(0, 4), PIE_SERVICIOS.slice(4, 8), PIE_SERVICIOS.slice(8)];
+const tituloCol = 'pb-[max(4px,.35vw)] mb-[max(10px,.9vw)] border-b border-mist/70 text-mist font-normal';
+---
+<footer class="mt-[max(8px,.6vw)] rounded-t-[max(20px,1.94vw)] bg-deep text-white">
+  <div class="px-[max(20px,9.7vw)] pt-[max(56px,8.6vw)] pb-[max(32px,4.45vw)] t-small">
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-[max(12px,.8vw)]">
+      <div>
+        <p class="border-b border-mist/70 pb-[max(4px,.35vw)] text-mist" style="font-size:clamp(22px,2.08vw,42px);line-height:1.1">Tu recuperación puede empezar hoy.</p>
+        <p class="mt-[max(10px,.9vw)] max-w-[34em]">Cuéntanos qué te ocurre. Valoraremos tu caso y diseñaremos el tratamiento más adecuado para ayudarte a recuperar tu bienestar.</p>
+        <button type="button" class="btn btn-light mt-[max(14px,1.4vw)]" data-cita>Pide tu cita</button>
+      </div>
+      <div>
+        <p class="border-b border-mist/70 pb-[max(4px,.35vw)] font-bold" style="font-size:clamp(16px,1.39vw,28px)">Nuestros servicios</p>
+        <ul class="mt-[max(10px,.9vw)] grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+          {col3.map((c) => <li><ul>{c.map(([t, s]) => <li><a class="hover:underline" href={`/servicios/#${s}`}>{t}</a></li>)}</ul></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-[max(40px,3.6vw)] grid gap-8 lg:grid-cols-[377fr_756fr] lg:gap-[max(18px,1.8vw)]">
+      <div>
+        <p class="border-b border-mist/70 pb-[max(4px,.35vw)] font-bold" style="font-size:clamp(16px,1.39vw,28px)">{EMPRESA.nombreCorto}</p>
+        <ul class="mt-[max(10px,.9vw)] grid grid-cols-2">
+          {NAV.map((n) => <li><a class="hover:underline" href={n.href}>{n.texto}</a></li>)}
+        </ul>
+      </div>
+      <div class="grid grid-cols-2 gap-6 sm:grid-cols-[1fr_1fr_1.9fr_.9fr] sm:gap-[max(12px,.84vw)]" style="--t:clamp(16px,1.39vw,28px)">
+        <div><p class={tituloCol} style="font-size:var(--t)">Dirección</p><a class="hover:underline" href={EMPRESA.mapa} target="_blank" rel="noopener">{EMPRESA.direccion},<br>({EMPRESA.cp}, {EMPRESA.ciudad})</a></div>
+        <div><p class={tituloCol} style="font-size:var(--t)">Teléfono</p><a class="block hover:underline" href={EMPRESA.telefonoHref}>{EMPRESA.telefono}</a><a class="block hover:underline" href={EMPRESA.movilHref}>{EMPRESA.movil}</a></div>
+        <div class="min-w-0"><p class={tituloCol} style="font-size:var(--t)">Email</p><a class="break-words hover:underline" href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a></div>
+        <div><p class={tituloCol} style="font-size:var(--t)">RRSS</p><a class="block hover:underline" href={EMPRESA.redes.facebook.url} target="_blank" rel="noopener">Facebook</a><a class="block hover:underline" href={EMPRESA.redes.instagram.url} target="_blank" rel="noopener">Instagram</a></div>
+      </div>
+    </div>
+
+    <div class="mt-[max(40px,4vw)] text-center tracking-[.06em]" style="font-size:clamp(11px,.83vw,16px)">
+      <p class="inline-flex flex-wrap items-center justify-center gap-x-2">© Fisioatencia {anio}. Página web diseñada por <a href="https://dondigital.es" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:underline">DonDigital <span class="inline-block h-[1.2em] w-auto [&>svg]:h-full [&>svg]:w-auto" aria-hidden="true" set:html={logoDD} /></a></p>
+      <p class="mt-1"><a class="underline" href="/aviso-legal/">Aviso legal</a>, <a class="underline" href="/politica-de-privacidad/">Política de privacidad</a>, <a class="underline" href="/politica-de-cookies/">Política de cookies</a></p>
+    </div>
+  </div>
+</footer>
